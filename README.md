@@ -3,11 +3,21 @@
 ## Configuration
 Already have ssl
 ```sh
+# For older 19- check online
 external_url 'https://git.test.local'
 letsencrypt['enable'] = false
 nginx['redirect_http_to_https'] = true
 nginx['ssl_certificate'] = "/etc/gitlab/ssl/git.test.local.crt"
 nginx['ssl_certificate_key'] = "/etc/gitlab/ssl/git.test.local.key"
+```
+
+```sh
+# For newer around 19+ check online
+external_url 'https://git.test.local'
+letsencrypt['enable'] = false
+gitlab_rails['nginx']['redirect_http_to_https'] = true
+gitlab_rails['nginx']['ssl_certificate'] = "/etc/gitlab/ssl/git.test.local.crt"
+gitlab_rails['nginx']['ssl_certificate_key'] = "/etc/gitlab/ssl/git.test.local.key"
 ```
 
 Use let's encrypt
@@ -17,6 +27,7 @@ letsencrypt['enable'] = true
 letsencrypt['contact_emails'] = ['user.name@email.com']
 external_url 'https://git.test.local'
 ```
+
 
 
 ## Simple Tasks
