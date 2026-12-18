@@ -32,6 +32,12 @@ external_url 'https://git.test.local'
 
 ## Simple Tasks
 
+If inside docker then do 
+```
+docker exec -it <gitlab-instance-name> bash
+```
+and continue the normal commands
+
 ### HOMEPAGE/URL Update
 ```sql
 UPDATE application_settings SET home_page_url = 'https://git.test.local', after_sign_out_path = 'https://git.test.local';
